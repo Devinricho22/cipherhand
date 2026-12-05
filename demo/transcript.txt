@@ -1,0 +1,45 @@
+Compiled 1 Solidity file successfully (evm target: cancun).
+
+
+  CipherHand
+    ✔ deploys with no open round, then openRound draws a hidden house move (66ms)
+    ✔ play() without an open round reverts
+    scoreboard after 10 rounds: wins=3 losses=3 draws=4 streak=1 best=2
+    ✔ resolves rounds correctly for all 3 player moves and updates the scoreboard (1165ms)
+    ✔ the player's move can never be publicly decrypted (133ms)
+    ✔ keeps scoreboards independent per player (407ms)
+    house-move distribution probe: 30 rounds, values seen: 0,1,2
+    ✔ house moves are drawn from {0,1,2} and cover all three values over many rounds (2110ms)
+
+
+  6 passing (4s)
+
+
+================================================================================
+FRONTEND SMOKE TEST (Playwright headless Chromium, docs/ served over local HTTP)
+================================================================================
+title: CipherHand — Confidential Rock-Paper-Scissors on Zama FHEVM
+move buttons rendered: 3 (Rock / Paper / Scissors)
+connect button visible: true
+initial status: "Connect a wallet on Sepolia to play. No real money — testnet demo only."
+status after clicking Connect with no wallet present:
+  "No wallet found. Install MetaMask (or another injected wallet) and reload." (guarded, no crash)
+uncaught page errors (window.onerror): NONE — zero JS errors from the app code.
+resource failures (sandbox-only): the two CDN scripts (ethers UMD, Zama relayer SDK)
+  fail with ERR_TUNNEL_CONNECTION_FAILED because this sandbox has no direct egress
+  to CDNs; they load normally for real visitors on GitHub Pages.
+
+================================================================================
+SEPOLIA DEPLOY SCRIPT — DRY VERIFICATION (scripts/deploy-sepolia.js)
+================================================================================
+$ npx hardhat run scripts/deploy-sepolia.js
+Deployer (hub): 0x688485685188d6A2982E52582D15eF1E7C0DcaC5
+Network: Sepolia (11155111)
+Balance: 0.0 ETH
+
+BLOCKED: hub holds 0 Sepolia ETH, so the deployment transaction cannot be sent.
+No faucet was used (all Sepolia faucets available to this setup are captcha- or
+account-gated). Fund the hub address above with Sepolia test ETH and re-run:
+  npx hardhat run scripts/deploy-sepolia.js
+(No transaction was sent. The script asserts hub-only + chainId 11155111 before
+any send, and exits cleanly at zero balance.)
